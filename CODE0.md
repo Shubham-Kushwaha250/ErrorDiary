@@ -43,7 +43,7 @@ Gained a clearer understanding of ErrorDiary's MERN architecture, application wo
 
 **Screenshot:**
 
-![Activity 1 - Architecture Analysis](screenshots/code0/activity-1-architecture.png)
+![Activity 1 - Architecture Analysis](screenshots/Code0/activity-1-architecture.png)
 
 ---
 
@@ -77,7 +77,7 @@ Developed a better understanding of the React frontend and its interaction with 
 
 **Screenshot:**
 
-![Activity 2 - Frontend Analysis](screenshots/code0/activity-2-frontend.png)
+![Activity 2 - Frontend Analysis](screenshots/Code0/activity-2-frontend.png)
 
 ---
 
@@ -111,7 +111,7 @@ Gained a clearer understanding of the backend request lifecycle and REST API imp
 
 **Screenshot:**
 
-![Activity 3 - Backend API Analysis](screenshots/code0/activity-3-backend.png)
+![Activity 3 - Backend API Analysis](screenshots/Code0/activity-3-backend.png)
 
 ---
 
@@ -146,7 +146,7 @@ Improved understanding of database relationships, session management, and applic
 
 **Screenshot:**
 
-![Activity 4 - Database and Authentication](screenshots/code0/activity-4-database.png)
+![Activity 4 - Database and Authentication](screenshots/Code0/activity-4-database.png)
 
 ---
 
@@ -182,7 +182,7 @@ Identified areas for further review and improved my understanding of debugging, 
 
 **Screenshot:**
 
-![Activity 5 - Code Review](screenshots/code0/activity-5-review.png)
+![Activity 5 - Code Review](screenshots/Code0/activity-5-review.png)
 
 ---
 
