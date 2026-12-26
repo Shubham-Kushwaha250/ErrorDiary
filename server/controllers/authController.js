@@ -3,31 +3,63 @@ import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
+// Generate JWT token
 const createToken = (id) => {
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is not configured.");
+  }
+
   return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: "7d"
   });
 };
 
-const cookieOptions = {
+// Shared cookie configuration
+const getCookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax",
+  path: "/",
   maxAge: 7 * 24 * 60 * 60 * 1000
-};
+});
 
+// Email validation
+const isValidEmail = (email) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+// Register a new user
 export const register = async (req, res, next) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password } = req.body || {};
 
-    if (!name?.trim() || !email?.trim() || !password) {
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !name.trim() ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({
         success: false,
         message: "Name, email and password are required."
       });
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const normalizedName = name.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (normalizedName.length < 2 || normalizedName.length > 50) {
+      return res.status(400).json({
+        success: false,
+        message: "Name must contain between 2 and 50 characters."
+      });
+    }
+
+    if (
+      normalizedEmail.length > 254 ||
+      !isValidEmail(normalizedEmail)
+    ) {
       return res.status(400).json({
         success: false,
         message: "Enter a valid email address."
@@ -41,8 +73,15 @@ export const register = async (req, res, next) => {
       });
     }
 
+    if (Buffer.byteLength(password, "utf8") > 72) {
+      return res.status(400).json({
+        success: false,
+        message: "Password cannot exceed 72 bytes."
+      });
+    }
+
     const existingUser = await User.findOne({
-      email: email.trim().toLowerCase()
+      email: normalizedEmail
     });
 
     if (existingUser) {
@@ -55,13 +94,14 @@ export const register = async (req, res, next) => {
     const hashedPassword = await bcrypt.hash(password, 12);
 
     const user = await User.create({
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
+      name: normalizedName,
+      email: normalizedEmail,
       password: hashedPassword
     });
 
     const token = createToken(user._id.toString());
-    res.cookie("token", token, cookieOptions);
+
+    res.cookie("token", token, getCookieOptions());
 
     return res.status(201).json({
       success: true,
@@ -79,23 +119,39 @@ export const register = async (req, res, next) => {
         message: "Email is already registered."
       });
     }
+
     next(error);
   }
 };
 
+// Login existing user
 export const login = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
-    if (!email?.trim() || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({
         success: false,
         message: "Email and password are required."
       });
     }
 
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!isValidEmail(normalizedEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: "Enter a valid email address."
+      });
+    }
+
     const user = await User.findOne({
-      email: email.trim().toLowerCase()
+      email: normalizedEmail
     });
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
@@ -106,7 +162,8 @@ export const login = async (req, res, next) => {
     }
 
     const token = createToken(user._id.toString());
-    res.cookie("token", token, cookieOptions);
+
+    res.cookie("token", token, getCookieOptions());
 
     return res.status(200).json({
       success: true,
@@ -122,19 +179,19 @@ export const login = async (req, res, next) => {
   }
 };
 
+// Logout user
 export const logout = (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax"
-  });
+  const { maxAge, ...clearOptions } = getCookieOptions();
 
-  res.status(200).json({
+  res.clearCookie("token", clearOptions);
+
+  return res.status(200).json({
     success: true,
     message: "Logged out successfully."
   });
 };
 
+// Get currently authenticated user
 export const getMe = async (req, res, next) => {
   try {
     const user = await User.findById(req.user.id).select("-password");
@@ -146,7 +203,7 @@ export const getMe = async (req, res, next) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       user
     });

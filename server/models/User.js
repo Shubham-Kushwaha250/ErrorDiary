@@ -5,24 +5,34 @@ const userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, "Name is required"],
+      required: [true, "Name is required."],
       trim: true,
-      maxlength: 50
+      minlength: [2, "Name must contain at least 2 characters."],
+      maxlength: [50, "Name cannot exceed 50 characters."]
     },
+
     email: {
       type: String,
-      required: [true, "Email is required"],
+      required: [true, "Email is required."],
       unique: true,
       lowercase: true,
-      trim: true
+      trim: true,
+      maxlength: [254, "Email address is too long."],
+      match: [
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        "Please enter a valid email address."
+      ]
     },
+
     password: {
       type: String,
-      required: [true, "Password is required"],
-      minlength: 8
+      required: [true, "Password is required."],
+      minlength: [8, "Password must contain at least 8 characters."]
     }
   },
-  { timestamps: true }
+  {
+    timestamps: true
+  }
 );
 
 const User = mongoose.model("User", userSchema);
