@@ -37,8 +37,3 @@ The following activities should be completed and independently verified using Co
 
 AI-assisted suggestions were reviewed before implementation. Application behavior was checked through manual API requests, frontend workflows, production builds, and lint checks.
 
-## Development Notes
-
-Code0 was used as an assistance tool rather than as a replacement for understanding, implementation decisions, or independent testing.
-
-**Note:** Update this document to reflect only activities actually performed with Code0. Do not claim a task was completed with Code0 if it was not.
