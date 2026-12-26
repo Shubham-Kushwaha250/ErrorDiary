@@ -1,70 +1,119 @@
-# ErrorDiary – A Bug Memory for Developers
+# ErrorDiary -- A Bug Memory for Developers
 
 **Fix it once. Remember it forever.**
 
-ErrorDiary is a full-stack MERN application that helps developers maintain a personal library of programming errors, their root causes, and their solutions. Instead of repeatedly searching for fixes to errors they have already encountered, developers can save, organize, search, and revisit their previous debugging experiences.
+A personal debugging knowledge base that helps developers save,
+organize, and revisit programming errors and their solutions.
 
-## Features
+[Live Demo](https://error-diary.vercel.app) • [GitHub
+Repository](https://github.com/Shubham-Kushwaha250/ErrorDiary)
 
-- **User Authentication:** Register, log in, and log out securely.
-- **Personal Error Library:** Create, view, edit, and delete saved programming errors.
-- **Structured Error Records:** Store error titles, messages, programming languages, frameworks, root causes, solutions, code snippets, and tags.
-- **Search and Filter:** Find saved errors using keywords and programming languages.
-- **Similar Error Finder:** Identify potentially related saved errors using keyword and tag-based matching.
-- **Dashboard:** View error statistics and recently saved entries.
-- **Data Isolation:** Each user can access and manage only their own saved errors.
-- **Input Validation:** Validate user input on both frontend and backend.
-- **Error Handling:** Handle invalid requests, authentication failures, and database errors with appropriate API responses.
+------------------------------------------------------------------------
+
+## Overview
+
+**ErrorDiary** is a full-stack MERN application designed to help
+developers build their own personal library of programming errors, root
+causes, and solutions.
+
+Developers often encounter similar bugs repeatedly and spend time
+searching for solutions they have already discovered. ErrorDiary
+addresses this problem by providing a centralized space to document
+debugging experiences and retrieve them whenever needed.
+
+From saving error messages and code snippets to discovering potentially
+related issues, ErrorDiary makes debugging knowledge reusable and
+organized.
+
+## Live Application
+
+-   **Frontend:** [Vercel](https://error-diary.vercel.app)
+-   **Backend:** [Render](https://errordiary.onrender.com)
+-   **Database:** MongoDB Atlas
+
+**Try it:** [Open ErrorDiary](https://error-diary.vercel.app)
+
+------------------------------------------------------------------------
+
+## Key Features
+
+-   **Secure Authentication:** Register, log in, and log out using
+    JWT-based authentication.
+-   **Personal Error Library:** Create, view, edit, and delete saved
+    programming errors.
+-   **Structured Error Records:** Store error messages, root causes,
+    solutions, code snippets, and tags.
+-   **Search and Filtering:** Find saved errors using keywords and
+    programming languages.
+-   **Similar Error Finder:** Discover potentially related entries using
+    keyword and tag-based matching.
+-   **Dashboard:** View error statistics and recently saved entries.
+-   **User Data Isolation:** Ensure users can access and manage only
+    their own records.
+-   **Input Validation:** Validate incoming data on the frontend and
+    backend.
+-   **Error Handling:** Handle invalid requests, authentication
+    failures, and database errors.
+
+------------------------------------------------------------------------
 
 ## Technology Stack
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React.js, Vite, CSS |
-| Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
-| Authentication | JWT, bcryptjs, HTTP-only cookies |
-| API Communication | Axios |
-| Security | Helmet, CORS, express-rate-limit |
-| Validation | express-validator, Mongoose validation |
-| Version Control | Git, GitHub |
+-   **Frontend:** React.js, Vite, CSS
+-   **Backend:** Node.js, Express.js
+-   **Database:** MongoDB, Mongoose
+-   **Authentication:** JWT, bcryptjs, HTTP-only cookies
+-   **API Communication:** Axios
+-   **Security:** Helmet, CORS, express-rate-limit
+-   **Validation:** express-validator, Mongoose validation
+-   **Development Tools:** VS Code, Git, GitHub
+
+------------------------------------------------------------------------
 
 ## Application Architecture
 
-ErrorDiary follows a client-server architecture.
+ErrorDiary follows a client-server architecture in which the React
+frontend communicates with the Express backend through REST APIs.
 
-1. **React Frontend:** Provides the user interface for authentication, dashboard, error management, and search.
-2. **Express Backend:** Exposes REST API endpoints and handles application logic.
-3. **MongoDB Database:** Stores user accounts and error records.
-4. **Authentication Middleware:** Verifies JWT-based sessions and protects private routes.
-5. **Data Access:** Mongoose models interact with MongoDB while user-specific queries enforce data isolation.
-
-```text
+``` text
                  USER
                    |
                    v
-          REACT FRONTEND
-             (Vite)
+            REACT FRONTEND
+                 (Vite)
                    |
               Axios API
                    |
                    v
-          EXPRESS BACKEND
+            EXPRESS BACKEND
                    |
-          -----------------
-          |       |       |
-       Routes  Middleware Controllers
+          ---------------------
+          |         |         |
+        Routes  Middleware  Controllers
+          |         |         |
+          ---------------------
                    |
                    v
-              MONGOOSE
+                MONGOOSE
                    |
                    v
                 MONGODB
 ```
 
+### Application Workflow
+
+1.  The user interacts with the React frontend.
+2.  Axios sends requests to the Express REST API.
+3.  Authentication middleware verifies protected requests.
+4.  Controllers process application logic and validate operations.
+5.  Mongoose interacts with MongoDB to store and retrieve records.
+6.  The backend returns appropriate responses to the frontend.
+
+------------------------------------------------------------------------
+
 ## Project Structure
 
-```text
+``` text
 ErrorDiary/
 │
 ├── client/
@@ -89,36 +138,45 @@ ErrorDiary/
 │   ├── server.js
 │   └── package.json
 │
+├── screenshots/
+│   └── Code0/
+│
 ├── .gitignore
 ├── README.md
 └── CODE0.md
 ```
 
+------------------------------------------------------------------------
+
 ## Getting Started
+
+Follow these instructions to run ErrorDiary locally.
 
 ### Prerequisites
 
-- Node.js and npm
-- MongoDB Atlas account or local MongoDB instance
-- Git
+-   [Node.js](https://nodejs.org/)
+-   npm
+-   [MongoDB Atlas](https://www.mongodb.com/atlas) account or local
+    MongoDB
+-   Git
 
 ### 1. Clone the Repository
 
-```bash
+``` bash
 git clone https://github.com/Shubham-Kushwaha250/ErrorDiary.git
 cd ErrorDiary
 ```
 
-### 2. Configure the Backend
+### 2. Set Up the Backend
 
-```bash
+``` bash
 cd server
 npm install
 ```
 
 Create a `.env` file inside the `server` directory:
 
-```env
+``` env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secure_random_secret
@@ -126,82 +184,115 @@ CLIENT_URL=http://localhost:5173
 NODE_ENV=development
 ```
 
-Replace the placeholder values with your own configuration. Never commit your `.env` file or expose database credentials.
+Replace the placeholder values with your own configuration.
+
+**Security Note:** Never commit your `.env` file or expose database
+credentials and authentication secrets.
 
 Start the backend:
 
-```bash
+``` bash
 npm run dev
 ```
 
-The backend will run at:
+Backend URL: `http://localhost:5000`
 
-`http://localhost:5000`
+### 3. Set Up the Frontend
 
-### 3. Configure the Frontend
+Open a separate terminal:
 
-Open another terminal:
-
-```bash
+``` bash
 cd client
 npm install
 npm run dev
 ```
 
-The frontend will run at:
+Frontend URL: `http://localhost:5173`
 
-`http://localhost:5173`
-
-### 4. Production Build
+### 4. Create a Production Build
 
 From the `client` directory:
 
-```bash
+``` bash
 npm run build
 ```
 
+------------------------------------------------------------------------
+
 ## Testing and Validation
 
-The following backend workflows have been manually checked during development:
+Important application workflows and API scenarios were manually checked
+during development.
 
-- User registration and login.
-- Authentication-protected API access.
-- Error creation and retrieval.
-- Search and invalid resource ID handling.
-- Input validation and malformed JSON handling.
-- User-specific data isolation.
-- Prevention of cross-user record updates and deletion.
+-   **User Registration:** Verify account creation and input validation.
+-   **User Login:** Verify authentication.
+-   **Protected Routes:** Check access without authentication.
+-   **Error Management:** Verify error creation and retrieval.
+-   **Input Validation:** Check invalid and empty inputs.
+-   **Resource ID Handling:** Check invalid MongoDB IDs.
+-   **Data Isolation:** Verify user-specific records.
+-   **Authorization:** Prevent cross-user record modification and
+    deletion.
+-   **Error Handling:** Check malformed JSON and invalid requests.
 
-Frontend production build and lint checks have also been run successfully.
+Frontend production build and lint checks were also run successfully.
 
-```bash
-# Frontend
+``` bash
 npm run build
 npm run lint
 ```
 
+------------------------------------------------------------------------
+
 ## Similar Error Matching
 
-The similar error finder uses a lightweight heuristic matching approach based on available error information, such as keywords, programming language, and tags.
+The Similar Error Finder uses a lightweight heuristic matching approach
+based on available error information, including:
 
-It is intended to help developers find related entries in their own library. It is not an LLM-based or semantic search system.
+-   Error keywords
+-   Programming language
+-   Tags
+
+It helps developers discover potentially related entries within their
+personal error library.
+
+**Note:** This functionality uses keyword and tag-based matching. It
+does not rely on LLM-based or semantic search.
+
+------------------------------------------------------------------------
 
 ## AI-Assisted Development
 
-AI-assisted development tools were used during the development process for selected coding, debugging, and review activities. The actual activities and independent verification are documented separately in [CODE0.md](./CODE0.md).
+AI-assisted development tools were used for selected architecture
+analysis, frontend and backend understanding, database and
+authentication review, and potential issue identification.
+
+The activities performed using Code0, its contributions, and independent
+verification are documented in [CODE0.md](./CODE0.md).
+
+------------------------------------------------------------------------
 
 ## Future Enhancements
 
-- Advanced similarity matching.
-- Error categorization and analytics.
-- Code snippet formatting and syntax highlighting.
-- Export and import of error records.
-- Additional testing and deployment improvements.
+-   More advanced error similarity matching.
+-   Error categorization and analytics.
+-   Syntax highlighting for saved code snippets.
+-   Import and export of error records.
+-   Expanded automated testing.
+
+------------------------------------------------------------------------
 
 ## Author
 
 **Shubham Kushwaha**
 
-GitHub: [Shubham-Kushwaha250](https://github.com/Shubham-Kushwaha250)
+-   GitHub:
+    [Shubham-Kushwaha250](https://github.com/Shubham-Kushwaha250)
+-   Project: [ErrorDiary
+    Repository](https://github.com/Shubham-Kushwaha250/ErrorDiary)
+-   Live Application:
+    [error-diary.vercel.app](https://error-diary.vercel.app)
 
-Project Repository: [ErrorDiary](https://github.com/Shubham-Kushwaha250/ErrorDiary)
+------------------------------------------------------------------------
+
+**ErrorDiary --- Your debugging experiences, remembered.**
